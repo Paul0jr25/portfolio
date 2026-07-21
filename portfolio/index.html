@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paulo Antonio Siqueira Júnior — Portfólio</title>
+<meta name="description" content="Portfólio de Paulo Antonio Siqueira Júnior — Analista de Desenvolvimento de Sistemas, especialista em TI Hospitalar e implantação de sistemas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-void:#070c14;
+    --bg-panel:#0f1a2c;
+    --bg-panel-hi:#131f34;
+    --line:#1f2f45;
+    --text-hi:#eaf1f8;
+    --text-lo:#8ea1ba;
+    --status-up:#34d399;
+    --status-warn:#f5a524;
+    --accent:#4fd1c5;
+    --radius:10px;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-void);
+    color:var(--text-hi);
+    font-family:var(--sans);
+    line-height:1.6;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(79,209,197,0.06), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(245,165,36,0.05), transparent 40%);
+  }
+
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+
+  /* subtle scanline / grid backdrop for the whole page */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size:48px 48px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(7,12,20,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px; max-width:1040px; margin:0 auto;
+  }
+  .nav-brand{
+    font-family:var(--mono); font-weight:600; font-size:14px;
+    letter-spacing:0.02em; color:var(--text-hi);
+    display:flex; align-items:center; gap:8px;
+  }
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--status-up);
+    box-shadow:0 0 8px var(--status-up);
+    animation:blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .nav-links{display:flex; gap:28px; font-family:var(--mono); font-size:12.5px; color:var(--text-lo);}
+  .nav-links a{transition:color .15s;}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-cta{
+    font-family:var(--mono); font-size:12px; padding:8px 14px;
+    border:1px solid var(--accent); border-radius:6px; color:var(--accent);
+    transition:all .15s;
+  }
+  .nav-cta:hover{background:var(--accent); color:var(--bg-void);}
+  @media(max-width:720px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; z-index:1; padding:88px 0 48px;}
+  .term-bar{
+    font-family:var(--mono); font-size:11.5px; color:var(--text-lo);
+    display:flex; align-items:center; gap:10px; margin-bottom:28px;
+  }
+  .term-bar .path{color:var(--accent);}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.12em;
+    color:var(--status-up); text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  h1.title{
+    font-family:var(--mono); font-weight:700;
+    font-size:clamp(32px, 5.4vw, 56px);
+    line-height:1.08; letter-spacing:-0.01em;
+    margin-bottom:16px;
+  }
+  .role{
+    font-size:clamp(16px,2.2vw,20px); color:var(--text-lo);
+    max-width:640px; margin-bottom:28px; font-weight:500;
+  }
+  .role strong{color:var(--text-hi); font-weight:600;}
+
+  .badges{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:40px;}
+  .badge{
+    font-family:var(--mono); font-size:11.5px;
+    padding:6px 12px; border-radius:20px;
+    border:1px solid var(--line); color:var(--text-lo);
+    background:var(--bg-panel);
+  }
+
+  /* ---------- METRICS STRIP ---------- */
+  .metrics{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; margin-bottom:8px;
+  }
+  .metric{background:var(--bg-panel); padding:22px 18px;}
+  .metric .num{
+    font-family:var(--mono); font-weight:700; font-size:clamp(22px,3vw,30px);
+    color:var(--accent);
+  }
+  .metric .lbl{font-size:12px; color:var(--text-lo); margin-top:4px;}
+  @media(max-width:640px){ .metrics{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{position:relative; z-index:1; padding:76px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:36px;}
+  .sec-tag{font-family:var(--mono); font-size:12px; color:var(--status-warn);}
+  .sec-title{font-family:var(--mono); font-weight:700; font-size:clamp(20px,2.6vw,28px);}
+  .sec-lead{color:var(--text-lo); max-width:620px; margin:-24px 0 36px; font-size:15px;}
+
+  /* ---------- PERFIL ---------- */
+  .perfil-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:48px;}
+  .perfil-grid p{color:var(--text-lo); font-size:15.5px;}
+  .perfil-grid p + p{margin-top:14px;}
+  .diff-list{list-style:none; display:flex; flex-direction:column; gap:12px;}
+  .diff-list li{
+    display:flex; gap:10px; align-items:flex-start;
+    font-size:14px; color:var(--text-lo);
+  }
+  .diff-list li::before{content:"▸"; color:var(--accent); flex-shrink:0;}
+  @media(max-width:760px){ .perfil-grid{grid-template-columns:1fr;} }
+
+  /* ---------- EXPERIENCE (log style) ---------- */
+  .log{border-left:2px solid var(--line); padding-left:28px; display:flex; flex-direction:column; gap:36px;}
+  .log-item{position:relative;}
+  .log-item::before{
+    content:""; position:absolute; left:-33.5px; top:5px;
+    width:9px; height:9px; border-radius:50%;
+    background:var(--bg-void); border:2px solid var(--accent);
+  }
+  .log-item.current::before{background:var(--status-up); border-color:var(--status-up); box-shadow:0 0 8px var(--status-up);}
+  .log-top{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:6px;}
+  .log-role{font-family:var(--mono); font-weight:600; font-size:15.5px; color:var(--text-hi);}
+  .log-org{color:var(--accent); font-size:14px;}
+  .log-tag{
+    font-family:var(--mono); font-size:10.5px; padding:2px 8px; border-radius:10px;
+    background:rgba(52,211,153,0.12); color:var(--status-up); border:1px solid rgba(52,211,153,0.3);
+  }
+  .log-desc{color:var(--text-lo); font-size:14.5px; max-width:640px;}
+  .log-desc ul{margin-top:8px; padding-left:18px; display:flex; flex-direction:column; gap:4px;}
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  @media(max-width:760px){ .proj-grid{grid-template-columns:1fr;} }
+  .card{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; transition:border-color .18s, transform .18s;
+  }
+  .card:hover{border-color:var(--accent); transform:translateY(-2px);}
+  .card-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px;}
+  .card-title{font-family:var(--mono); font-weight:600; font-size:16px;}
+  .status{
+    font-family:var(--mono); font-size:10px; letter-spacing:0.04em; text-transform:uppercase;
+    padding:3px 9px; border-radius:10px; white-space:nowrap; flex-shrink:0;
+  }
+  .status.prod{background:rgba(52,211,153,0.12); color:var(--status-up); border:1px solid rgba(52,211,153,0.3);}
+  .status.dev{background:rgba(245,165,36,0.12); color:var(--status-warn); border:1px solid rgba(245,165,36,0.3);}
+  .status.proto{background:rgba(79,209,197,0.12); color:var(--accent); border:1px solid rgba(79,209,197,0.3);}
+  .card-desc{color:var(--text-lo); font-size:14px; margin-bottom:16px;}
+  .stack{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{font-family:var(--mono); font-size:10.5px; color:var(--text-lo); border:1px solid var(--line); padding:3px 8px; border-radius:5px;}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  @media(max-width:760px){ .skills-grid{grid-template-columns:1fr 1fr;} }
+  @media(max-width:520px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-cat h4{font-family:var(--mono); font-size:12px; color:var(--status-warn); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.06em;}
+  .skill-cat .taglist{display:flex; flex-wrap:wrap; gap:7px;}
+  .skill-cat .tag{font-size:12.5px; color:var(--text-lo); background:var(--bg-panel); border:1px solid var(--line); padding:5px 10px; border-radius:6px;}
+
+  /* ---------- FORMACAO / CERT ---------- */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+  @media(max-width:760px){ .two-col{grid-template-columns:1fr;} }
+  .item-row{padding:14px 0; border-bottom:1px solid var(--line); font-size:14.5px;}
+  .item-row:last-child{border-bottom:none;}
+  .item-row .t{color:var(--text-hi); font-weight:500;}
+  .item-row .s{color:var(--text-lo); font-size:13px; margin-top:2px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-panel{
+    background:var(--bg-panel-hi); border:1px solid var(--line); border-radius:14px;
+    padding:48px; text-align:center;
+  }
+  .contact-panel h2{font-family:var(--mono); font-size:clamp(22px,3.2vw,30px); margin-bottom:12px;}
+  .contact-panel p{color:var(--text-lo); max-width:480px; margin:0 auto 28px;}
+  .contact-links{display:flex; flex-wrap:wrap; justify-content:center; gap:14px;}
+  .clink{
+    font-family:var(--mono); font-size:13.5px; padding:11px 20px;
+    border:1px solid var(--line); border-radius:8px; color:var(--text-hi);
+    transition:all .15s; display:flex; align-items:center; gap:8px;
+  }
+  .clink.primary{background:var(--accent); color:var(--bg-void); border-color:var(--accent); font-weight:600;}
+  .clink:hover{border-color:var(--accent); color:var(--accent);}
+  .clink.primary:hover{opacity:0.88; color:var(--bg-void);}
+
+  footer{
+    text-align:center; padding:32px 24px; color:var(--text-lo);
+    font-family:var(--mono); font-size:11.5px; border-top:1px solid var(--line);
+    position:relative; z-index:1;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand"><span class="dot"></span> paulo@ti-hospitalar</div>
+    <nav class="nav-links">
+      <a href="#perfil">perfil</a>
+      <a href="#experiencia">experiência</a>
+      <a href="#projetos">projetos</a>
+      <a href="#skills">skills</a>
+      <a href="#formacao">formação</a>
+    </nav>
+    <a class="nav-cta" href="#contato">contato</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="term-bar">
+      <span class="path">~/curriculo</span><span>$</span> whoami
+    </div>
+    <div class="eyebrow"><span class="dot"></span> disponível para novas oportunidades</div>
+    <h1 class="title">Paulo Antonio<br>Siqueira Júnior</h1>
+    <p class="role">
+      <strong>Analista de Desenvolvimento de Sistemas PL</strong> — implantação de sistemas
+      corporativos e hospitalares, desenvolvimento full-stack e suporte crítico a operações de TI.
+    </p>
+    <div class="badges">
+      <span class="badge">📍 Recife-PE, Brasil</span>
+      <span class="badge">10+ anos de experiência</span>
+      <span class="badge">TI Hospitalar & AGHUse</span>
+      <span class="badge">CNH B</span>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="num">10+</div><div class="lbl">anos em TI</div></div>
+      <div class="metric"><div class="num">1000+</div><div class="lbl">usuários atendidos</div></div>
+      <div class="metric"><div class="num">8</div><div class="lbl">sistemas próprios entregues</div></div>
+      <div class="metric"><div class="num">4</div><div class="lbl">instituições hospitalares</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="perfil">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">01</span><span class="sec-title">Perfil profissional</span></div>
+    <div class="perfil-grid">
+      <div>
+        <p>
+          Profissional de TI com mais de 10 anos de experiência em desenvolvimento, implantação e
+          sustentação de sistemas, infraestrutura e suporte. Atualmente atua na iBrowse como Analista
+          de Desenvolvimento de Sistemas PL, participando de projetos de implantação de sistemas
+          corporativos e hospitalares.
+        </p>
+        <p>
+          Atua em todo o ciclo do projeto: levantamento de requisitos, homologação, integrações entre
+          sistemas, documentação técnica, treinamento de usuários e suporte pós Go-Live — sempre com
+          foco em melhoria contínua e resolução ágil de incidentes em ambientes críticos.
+        </p>
+      </div>
+      <ul class="diff-list">
+        <li>Mais de 10 anos de experiência em TI</li>
+        <li>Experiência sólida em ambientes hospitalares críticos (AGHUse/EBSERH)</li>
+        <li>Constrói e mantém produtos SaaS próprios, do zero à comercialização</li>
+        <li>Disponibilidade para viagens</li>
+        <li>Perfil analítico, orientado a resultados e a processos</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">02</span><span class="sec-title">Experiência profissional</span></div>
+    <div class="log">
+      <div class="log-item current">
+        <div class="log-top">
+          <span class="log-role">Analista de Desenvolvimento de Sistemas PL</span>
+          <span class="log-org">iBrowse</span>
+          <span class="log-tag">atual</span>
+        </div>
+        <div class="log-desc">
+          <ul>
+            <li>Desenvolvimento e evolução de sistemas corporativos e hospitalares</li>
+            <li>Levantamento de requisitos, homologação e testes</li>
+            <li>Integração entre sistemas e documentação técnica</li>
+            <li>Treinamento de usuários e suporte pós Go-Live</li>
+            <li>Melhoria contínua e resolução de incidentes</li>
+          </ul>
+        </div>
+      </div>
+      <div class="log-item">
+        <div class="log-top">
+          <span class="log-role">Técnico de Sistemas</span>
+          <span class="log-org">Montreal T.I.</span>
+        </div>
+        <p class="log-desc">Implantação do AGHUse, parametrização, treinamento, integrações e Field Service.</p>
+      </div>
+      <div class="log-item">
+        <div class="log-top">
+          <span class="log-role">Analista de Suporte Técnico</span>
+          <span class="log-org">Pronet Engenharia e Tecnologia</span>
+        </div>
+        <p class="log-desc">Suporte N1/N2, Active Directory, redes, servidores e infraestrutura.</p>
+      </div>
+      <div class="log-item">
+        <div class="log-top">
+          <span class="log-role">Analista de Suporte Técnico</span>
+          <span class="log-org">Unibra Universidade</span>
+        </div>
+        <p class="log-desc">Suporte a mais de 1.000 usuários e administração de laboratórios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">03</span><span class="sec-title">Projetos e produtos</span></div>
+    <p class="sec-lead">Sistemas desenvolvidos de forma independente, do levantamento de requisitos à entrega — alguns em produção em ambiente hospitalar real, outros como produtos SaaS comercializados.</p>
+    <div class="proj-grid">
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">NEXUS — Painel de TI Hospitalar</span>
+          <span class="status prod">produção</span>
+        </div>
+        <p class="card-desc">Painel Kanban em tempo real para gestão de chamados de TI hospitalar, com regras de SLA no padrão ITIL (P1–P4), KPIs e produtividade por técnico.</p>
+        <div class="stack">
+          <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Socket.IO</span><span class="chip">Chart.js</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Sistema de Agendamento — Barbearia</span>
+          <span class="status dev">SaaS</span>
+        </div>
+        <p class="card-desc">Plataforma de gestão para barbearias com arquitetura multi-tenant / white-label e integrações de pagamento (Stripe, Mercado Pago, PIX).</p>
+        <div class="stack">
+          <span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Stripe</span><span class="chip">PIX</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">NETMON PRO v2.2</span>
+          <span class="status prod">produção</span>
+        </div>
+        <p class="card-desc">Plataforma de monitoramento de rede para NOC, distribuída como instalador Windows autocontido, com acesso remoto integrado (AnyDesk, VNC, TeamViewer).</p>
+        <div class="stack">
+          <span class="chip">Java</span><span class="chip">Swing</span><span class="chip">Rede</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">MedSys PRO</span>
+          <span class="status dev">SaaS</span>
+        </div>
+        <p class="card-desc">Sistema de gestão para clínicas, com odontograma, prontuário eletrônico, faturamento e suporte remoto integrado — voltado a clínicas privadas.</p>
+        <div class="stack">
+          <span class="chip">Java</span><span class="chip">MySQL</span><span class="chip">AnyDesk</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">RadioVis — Workstation de Imagem Médica</span>
+          <span class="status proto">protótipo</span>
+        </div>
+        <p class="card-desc">Visualizador de imagens médicas (DICOM) com ferramentas específicas por tipo de exame, módulo de laudo com assinatura eletrônica e visualização 3D.</p>
+        <div class="stack">
+          <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Cornerstone3D</span><span class="chip">DICOM</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Rastreamento Veicular GPS</span>
+          <span class="status proto">protótipo</span>
+        </div>
+        <p class="card-desc">Sistema de rastreamento veicular multiusuário com mapa em tempo real, detecção de anomalias e bloqueio remoto do veículo.</p>
+        <div class="stack">
+          <span class="chip">Leaflet.js</span><span class="chip">JavaScript</span><span class="chip">Geolocalização</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Extensão Chrome para AGHUse</span>
+          <span class="status prod">produção</span>
+        </div>
+        <p class="card-desc">Extensão de navegador para múltiplos usuários em ambiente hospitalar Windows, com implantação via política de registro e instalador com elevação UAC.</p>
+        <div class="stack">
+          <span class="chip">Chrome Ext.</span><span class="chip">Active Directory</span><span class="chip">Windows</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Dashboards Power BI</span>
+          <span class="status prod">produção</span>
+        </div>
+        <p class="card-desc">Painéis analíticos para acompanhamento de indicadores operacionais e de atendimento em ambiente hospitalar.</p>
+        <div class="stack">
+          <span class="chip">Power BI</span><span class="chip">SQL</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">04</span><span class="sec-title">Competências técnicas</span></div>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h4>Linguagens & dados</h4>
+        <div class="taglist">
+          <span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span>
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">SQL</span>
+          <span class="tag">PostgreSQL</span><span class="tag">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>Plataformas & infra</h4>
+        <div class="taglist">
+          <span class="tag">Windows</span><span class="tag">Linux</span><span class="tag">Active Directory</span>
+          <span class="tag">Docker</span><span class="tag">Git</span><span class="tag">APIs REST</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>Produto & processos</h4>
+        <div class="taglist">
+          <span class="tag">Power BI</span><span class="tag">Firebase</span><span class="tag">Scrum</span>
+          <span class="tag">Kanban</span><span class="tag">AGHUse</span><span class="tag">Implantação de Sistemas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formacao">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">05</span><span class="sec-title">Formação & certificações</span></div>
+    <div class="two-col">
+      <div>
+        <h4 style="font-family:var(--mono);font-size:12px;color:var(--status-warn);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;">Formação</h4>
+        <div class="item-row"><div class="t">Análise e Desenvolvimento de Sistemas</div><div class="s">Unifatecie — cursando</div></div>
+        <div class="item-row"><div class="t">Técnico em Informática</div><div class="s">Intitula Cursos</div></div>
+        <div class="item-row"><div class="t">Curso de Redes</div><div class="s">Unibra</div></div>
+      </div>
+      <div>
+        <h4 style="font-family:var(--mono);font-size:12px;color:var(--status-warn);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;">Certificações</h4>
+        <div class="item-row"><div class="t">ICSI CNSS</div></div>
+        <div class="item-row"><div class="t">SEI 4.0 — ENAP</div></div>
+        <div class="item-row"><div class="t">IA Aplicações no Governo Federal</div></div>
+        <div class="item-row"><div class="t">Cursos de Redes e Infraestrutura</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="contact-panel">
+      <h2>Vamos conversar?</h2>
+      <p>Aberto a novas oportunidades como Analista/Desenvolvedor de Sistemas, com foco em implantação, TI hospitalar e produtos próprios.</p>
+      <div class="contact-links">
+        <a class="clink primary" href="mailto:paulotecnlogia2025@gmail.com">✉ paulotecnlogia2025@gmail.com</a>
+        <a class="clink" href="tel:+5581992680215">📱 (81) 99268-0215</a>
+        <a class="clink" href="#">📍 Recife-PE, Brasil</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Paulo Antonio Siqueira Júnior — construído e mantido no GitHub Pages
+</footer>
+
+</body>
+</html>
